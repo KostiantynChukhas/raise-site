@@ -476,7 +476,7 @@ var tok = $('tok');
 try { tok.value = localStorage.getItem('rw_admin') || ''; $('seg').value = localStorage.getItem('rw_seg') || 'all';
       $('days').value = localStorage.getItem('rw_days') || '30'; } catch(e) {}
 var R = {}, CFG = null;
-var API = 'https://raise-api.raise-app.workers.dev';
+var API = /\.workers\.dev$/.test(location.host) ? location.origin : 'https://raise-api.raise-app.workers.dev';
 try { var qa = new URLSearchParams(location.search).get('api'); if (qa) localStorage.setItem('rw_api', qa.replace(/\/$/, '')); API = localStorage.getItem('rw_api') || API; } catch(e) {}
 
 // ---------- tabs ----------
